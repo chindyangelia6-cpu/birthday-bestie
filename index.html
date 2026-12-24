@@ -317,6 +317,62 @@
 
   <div class="window-content music-content">
 
+    <!-- ALBUM COVER -->
+    <div class="album-cover">
+      <img src="./foto2.jpeg" alt="Maya">
+    </div>
+
+    <!-- SONG INFORMATION -->
+    <div class="song-info">
+      <h3>Our Favorite Song ♡</h3>
+      <p>A little song for you</p>
+    </div>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bgMusic" preload="metadata">
+      <source src="./song.mp3" type="audio/mpeg">
+      Browser kamu tidak mendukung pemutar audio.
+    </audio>
+
+    <!-- PROGRESS BAR -->
+    <div class="music-progress-container">
+      <input
+        type="range"
+        id="musicProgress"
+        value="0"
+        min="0"
+        max="100"
+      >
+
+      <div class="music-time">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+
+    <!-- MUSIC CONTROLS -->
+    <div class="music-controls">
+      <button id="playMusic" type="button">▶</button>
+    </div>
+
+    <!-- VOLUME -->
+    <div class="volume-container">
+      <span>♡</span>
+      <input
+        type="range"
+        id="musicVolume"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.7"
+      >
+    </div>
+
+    <p id="musicStatus">A little melody for you ♡</p>
+
+  </div>
+</section>
+
     <!-- FOTO MAYA -->
     <div class="music-cover">
       <img
