@@ -71,8 +71,7 @@ function createHearts() {
     heart.style.color = "#e8a8c0";
     heart.style.pointerEvents = "none";
     heart.style.zIndex = "9999";
-    heart.style.transition =
-      "transform 3s ease, opacity 3s ease";
+    heart.style.transition = "transform 3s ease, opacity 3s ease";
 
     document.body.appendChild(heart);
 
@@ -92,7 +91,6 @@ function createHearts() {
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const birthdayModal = document.getElementById("birthdayModal");
 
   birthdayModal?.addEventListener("click", (event) => {
@@ -100,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
       closeSurprise();
     }
   });
-
 });
 
 
@@ -109,7 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const bgMusic = document.getElementById("bgMusic");
   const playButton = document.getElementById("playMusic");
   const progress = document.getElementById("musicProgress");
@@ -119,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("musicStatus");
 
   if (!bgMusic || !playButton) {
-    console.warn("Music player elements were not found.");
+    console.error("Music player HTML elements are missing.");
     return;
   }
 
@@ -132,59 +128,47 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${minutes}:${String(remaining).padStart(2, "0")}`;
   }
 
-  // Set initial volume
+  function updateStatus(message) {
+    if (status) status.textContent = message;
+  }
+
+  // Initial volume
   bgMusic.volume = volume ? Number(volume.value) : 0.7;
 
-  // Play and pause
+  // Play / Pause
   playButton.addEventListener("click", async () => {
-
     if (bgMusic.paused) {
-
       try {
+        updateStatus("Loading your song ♡");
+
         await bgMusic.play();
 
         playButton.textContent = "Ⅱ";
-
-        if (status) {
-          status.textContent = "Now playing for you ♡";
-        }
+        updateStatus("Now playing for you ♡");
 
       } catch (error) {
+        console.error("Music playback error:", error);
 
-        console.error("Audio playback failed:", error);
-
-        if (status) {
-          status.textContent =
-            "Unable to play music. Please check song.mp3 ♡";
-        }
-
+        playButton.textContent = "▶";
+        updateStatus("Song could not be played. Check song.mp3 ♡");
       }
-
     } else {
-
       bgMusic.pause();
+
       playButton.textContent = "▶";
-
-      if (status) {
-        status.textContent = "Music paused ♡";
-      }
-
+      updateStatus("Music paused ♡");
     }
-
   });
 
-  // Audio metadata loaded
+  // Metadata
   bgMusic.addEventListener("loadedmetadata", () => {
-
     if (duration) {
       duration.textContent = formatTime(bgMusic.duration);
     }
-
   });
 
-  // Update progress
+  // Progress
   bgMusic.addEventListener("timeupdate", () => {
-
     if (!Number.isFinite(bgMusic.duration)) return;
 
     if (progress) {
@@ -195,50 +179,46 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentTime) {
       currentTime.textContent = formatTime(bgMusic.currentTime);
     }
-
   });
 
-  // Seek audio
+  // Seek
   progress?.addEventListener("input", () => {
-
     if (Number.isFinite(bgMusic.duration)) {
       bgMusic.currentTime =
         (Number(progress.value) / 100) * bgMusic.duration;
     }
-
   });
 
-  // Volume control
+  // Volume
   volume?.addEventListener("input", () => {
     bgMusic.volume = Number(volume.value);
   });
 
-  // Audio loading error
-  bgMusic.addEventListener("error", () => {
-
-    console.error("Audio file could not be loaded.");
-
-    if (status) {
-      status.textContent =
-        "Song not found. Please check the audio file ♡";
-    }
-
+  // Play state
+  bgMusic.addEventListener("play", () => {
+    playButton.textContent = "Ⅱ";
   });
 
-  // Song ended
-  bgMusic.addEventListener("ended", () => {
+  bgMusic.addEventListener("pause", () => {
+    playButton.textContent = "▶";
+  });
 
+  // Audio error
+  bgMusic.addEventListener("error", () => {
+    console.error("Audio file could not be loaded:", bgMusic.error);
+    playButton.textContent = "▶";
+    updateStatus("Song not found. Please check the MP3 file ♡");
+  });
+
+  // Ended
+  bgMusic.addEventListener("ended", () => {
     playButton.textContent = "▶";
 
     if (progress) progress.value = 0;
     if (currentTime) currentTime.textContent = "0:00";
 
-    if (status) {
-      status.textContent = "Hope you enjoyed the song ♡";
-    }
-
+    updateStatus("Hope you enjoyed the song ♡");
   });
-
 });
 
 
