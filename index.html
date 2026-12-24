@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Bestie ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="sparkles">✦　♡　✧　✦　♡</div>
+
+  <main class="desktop">
+
+    <!-- =========================
+         PAGE 1: BIRTHDAY HOME
+    ========================== -->
+
+    <section class="birthday-screen" id="birthdayScreen">
+      <div class="background-decor">
+  <span class="cloud cloud-1"></span>
+  <span class="cloud cloud-2"></span>
+  <span class="cloud cloud-3"></span>
+  <span class="cloud cloud-4"></span>
+
+  <span class="decor decor-1">✦</span>
+  <span class="decor decor-2">✧</span>
+  <span class="decor decor-3">♡</span>
+  <span class="decor decor-4">✧</span>
+  <span class="decor decor-5">♡</span>
+  <span class="decor decor-6">✦</span>
+</div>
+
+      <div class="birthday-content">
+
+        <div class="floating-heart">♡</div>
+
+        <h2>HAPPY BIRTHDAY MAYAAAAAA ♡</h2>
+
+        <p class="birthday-subtitle">
+          klik kue nya dulu yaaa🤩
+        </p>
+
+        <!-- BIRTHDAY CAKE -->
+
+        <button class="cake-button"
+                onclick="birthdaySurprise()"
+                aria-label="Open birthday surprise">
+
+          <svg class="birthday-cake"
+               viewBox="0 0 360 340"
+               xmlns="http://www.w3.org/2000/svg">
+
+            <!-- CAKE PLATE -->
+            <ellipse cx="180" cy="305" rx="155" ry="22"
+              fill="#FBE5EB"
+              stroke="#80513F"
+              stroke-width="5"/>
+
+            <ellipse cx="180" cy="299" rx="130" ry="10"
+              fill="#FFF8F4"/>
+
+            <!-- CANDLE LEFT -->
+            <g class="candle candle-left">
+
+              <path d="M90 75 Q90 65 100 65 Q110 65 110 75 L110 135 Q110 143 100 143 Q90 143 90 135 Z"
+                fill="#FFF0D4"
+                stroke="#80513F"
+                stroke-width="5"/>
+
+              <path d="M91 90 L109 108 M91 110 L109 128"
+                stroke="#F2A8B9"
+                stroke-width="5"/>
+
+              <path class="flame"
+                d="M100 62 C75 43 94 20 100 10 C109 25 126 43 100 62Z"
+                fill="#FFD66E"
+                stroke="#80513F"
+                stroke-width="4"/>
+
+            </g>
+
+            <!-- CANDLE CENTER -->
+            <g class="candle candle-center">
+
+              <path d="M165 65 Q165 55 180 55 Q195 55 195 65 L195 135 Q195 145 180 145 Q165 145 165 135 Z"
+                fill="#FFF0D4"
+                stroke="#80513F"
+                stroke-width="5"/>
+
+              <path d="M166 85 L194 108 M166 110 L194 133"
+                stroke="#F2A8B9"
+                stroke-width="5"/>
+
+              <path class="flame"
+                d="M180 52 C153 30 173 8 180 0 C190 15 208 34 180 52Z"
+                fill="#FFD66E"
+                stroke="#80513F"
+                stroke-width="4"/>
+
+            </g>
+
+            <!-- CANDLE RIGHT -->
+            <g class="candle candle-right">
+
+              <path d="M250 75 Q250 65 260 65 Q270 65 270 75 L270 135 Q270 143 260 143 Q250 143 250 135 Z"
+                fill="#FFF0D4"
+                stroke="#80513F"
+                stroke-width="5"/>
+
+              <path d="M251 90 L269 108 M251 110 L269 128"
+                stroke="#F2A8B9"
+                stroke-width="5"/>
+
+              <path class="flame"
+                d="M260 62 C235 43 254 20 260 10 C269 25 286 43 260 62Z"
+                fill="#FFD66E"
+                stroke="#80513F"
+                stroke-width="4"/>
+
+            </g>
+
+            <!-- BOTTOM CAKE LAYER -->
+            <path d="M65 175
+              Q65 150 95 150
+              L265 150
+              Q295 150 295 175
+              L295 250
+              Q295 285 260 285
+              L100 285
+              Q65 285 65 250 Z"
+              fill="#FFE9C9"
+              stroke="#80513F"
+              stroke-width="6"/>
+
+            <!-- CAKE SIDE SHADING -->
+            <path d="M280 170 L280 255 Q280 275 260 280"
+              fill="none"
+              stroke="#F4D4AA"
+              stroke-width="8"
+              stroke-linecap="round"/>
+
+            <!-- MIDDLE LINE -->
+            <path d="M68 210 Q180 230 292 210"
+              fill="none"
+              stroke="#80513F"
+              stroke-width="5"/>
+
+            <!-- TOP FROSTING -->
+            <path d="M65 165
+              Q65 105 125 105
+              L235 105
+              Q295 105 295 165
+              Q290 195 270 190
+              Q250 180 238 195
+              Q218 215 198 193
+              Q180 225 160 195
+              Q140 175 120 195
+              Q95 210 82 188
+              Q65 198 65 165Z"
+              fill="#F6AFC4"
+              stroke="#80513F"
+              stroke-width="6"
+              stroke-linejoin="round"/>
+
+            <!-- FROSTING HIGHLIGHT -->
+            <path d="M83 147 Q95 117 130 116"
+              fill="none"
+              stroke="#FFDCE6"
+              stroke-width="9"
+              stroke-linecap="round"/>
+
+            <!-- CAKE FACE -->
+            <g class="cake-face">
+
+              <circle cx="140" cy="238" r="7"
+                fill="#80513F"/>
+
+              <circle cx="220" cy="238" r="7"
+                fill="#80513F"/>
+
+              <path d="M168 248 Q180 263 192 248"
+                fill="none"
+                stroke="#80513F"
+                stroke-width="5"
+                stroke-linecap="round"/>
+
+              <ellipse cx="118" cy="253" rx="13" ry="8"
+                fill="#F5A0B5"
+                opacity="0.8"/>
+
+              <ellipse cx="242" cy="253" rx="13" ry="8"
+                fill="#F5A0B5"
+                opacity="0.8"/>
+
+            </g>
+
+            <!-- SMALL CAKE DECORATION -->
+            <circle cx="90" cy="220" r="4" fill="#F3A0B4"/>
+            <circle cx="270" cy="220" r="4" fill="#F3A0B4"/>
+
+          </svg>
+
+        </button>
+
+        <p class="cake-hint">make a wish ✨</p>
+
+        <!-- CLICK HERE BUTTON -->
+        <button class="click-here-button"
+                onclick="openMenu()">
+
+          <span>♡</span>
+          CLICK HERE
+          <span>♡</span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE 2: MENU
+    ========================== -->
+
+    <section class="window main-window menu-screen"
+             id="menuScreen">
+
+      <div class="window-bar">
+
+        <span class="window-dots">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+
+        <span class="window-title">
+          these are for you ♡
+        </span>
+
+        <button class="close-button"
+                onclick="closeMenu()"
+                aria-label="Back to birthday page">
+          ×
+        </button>
+
+      </div>
+
+      <div class="main-content">
+
+        <h1>♡ THESE ARE FOR YOU ♡</h1>
+
+        <p class="subtitle">
+          choose something special!
+        </p>
+
+        <div class="menu-grid">
+
+          <!-- MUSIC BUTTON -->
+          <button class="menu-card"
+                  onclick="openWindow('musicWindow')">
+
+            <div class="menu-icon">♫</div>
+            <span>Music</span>
+
+          </button>
+
+          <!-- MEMORIES BUTTON -->
+          <button class="menu-card"
+                  onclick="openWindow('memoryWindow')">
+
+            <div class="menu-icon">📷</div>
+            <span>Memories</span>
+
+          </button>
+
+          <!-- LETTER BUTTON -->
+          <button class="menu-card"
+                  onclick="openWindow('letterWindow')">
+
+            <div class="menu-icon">💌</div>
+            <span>Letter</span>
+
+          </button>
+
+        </div>
+
+        <p class="menu-footer">
+          disarankan musiknya diputar dulu yaaa wkwk
+        </p>
+
+      </div>
+
+    </section>
+
+
+   
+
+<!-- MUSIC WINDOW -->
+<section class="window floating-window music-window" id="musicWindow">
+
+  <div class="window-bar">
+    <span class="window-dots">
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+
+    <span class="window-title">Our Playlist ♡</span>
+
+    <button class="close-button"
+      onclick="closeWindow('musicWindow')">×</button>
+  </div>
+
+  <div class="window-content music-content">
+
+    <!-- FOTO MAYA -->
+    <div class="music-cover">
+      <img
+        src="images/foto2.jpeg"
+        alt="Maya"
+        class="maya-music-photo"
+      >
+
+      <span class="music-heart">♡</span>
+      <span class="music-sparkle">✧</span>
+    </div>
+
+    <!-- JUDUL PLAYER -->
+    <h3>Our Little Playlist ♡</h3>
+
+    <p class="music-subtitle">
+      A little song just for you
+    </p>
+
+    <!-- INFORMASI LAGU -->
+    <div class="song-info">
+      <strong>A Special Song</strong>
+      <span>Made with love ♡</span>
+    </div>
+
+    <!-- FILE AUDIO -->
+    <audio id="bgMusic" preload="metadata">
+      <source src="./music/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PROGRESS BAR -->
+    <div class="music-progress-area">
+
+      <input
+        type="range"
+        id="musicProgress"
+        min="0"
+        max="100"
+        value="0"
+        step="0.1"
+      >
+
+      <div class="music-time">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+
+    </div>
+
+    <!-- PLAY BUTTON -->
+    <div class="music-controls">
+      <button
+        id="playMusic"
+        class="play-button"
+        type="button"
+        aria-label="Play or pause music"
+      >▶</button>
+    </div>
+
+    <!-- VOLUME -->
+    <div class="volume-control">
+      <span>♡</span>
+
+      <input
+        type="range"
+        id="musicVolume"
+        min="0"
+        max="1"
+        value="0.7"
+        step="0.01"
+      >
+
+      <span>♫</span>
+    </div>
+
+    <p class="music-note" id="musicStatus">
+      Press play and enjoy the song ♡
+    </p>
+
+  </div>
+</section>
+
+
+    <!-- =========================
+         MEMORIES WINDOW
+    ========================== -->
+
+    <section class="window floating-window memory-window"
+             id="memoryWindow">
+
+      <div class="window-bar">
+
+        <span class="window-dots">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+
+        <span class="window-title">
+          Memories ♡
+        </span>
+
+        <button class="close-button"
+                onclick="closeWindow('memoryWindow')">
+          ×
+        </button>
+
+      </div>
+
+      <div class="window-content">
+
+        
+<div class="photo-grid">
+
+  <div class="memory-photo">
+    <img src="images/foto1.jpeg" alt="Our memory 1">
+    <span>♡ our moment ♡</span>
+  </div>
+
+  <div class="memory-photo">
+    <img src="images/foto2.jpeg" alt="Our memory 2">
+    <span>♡ best day!! ♡</span>
+  </div>
+
+  <div class="memory-photo">
+    <img src="images/foto3.jpg" alt="Our memory 3">
+    <span>♡ together ♡</span>
+  </div>
+
+  <div class="memory-photo">
+    <img src="images/foto4.jpg" alt="Our memory 4">
+    <span>♡ forever ♡</span>
+  </div>
+  
+<div class="memory-photo">
+    <img src="images/foto5.jpeg" alt="Our memory 5">
+    <span>♡ love!!! ♡</span>
+  </div>
+
+  <div class="memory-photo">
+    <img src="images/foto6.jpeg" alt="Our memory 6">
+    <span>♡ love mayaaa! ♡</span>
+  </div>
+
+</div>
+
+        <p class="placeholder-text">
+           birthday mayaa ♡
+        </p>
+
+      </div>
+
+    </section>
+  
+
+<!-- LETTER WINDOW -->
+<section class="window floating-window letter-window"
+         id="letterWindow">
+
+  <div class="window-bar">
+    <span class="window-dots">
+      <i></i><i></i><i></i>
+    </span>
+
+    <span class="window-title">A Letter for Maya ♡</span>
+
+    <button class="close-button"
+      onclick="closeWindow('letterWindow')">×</button>
+  </div>
+
+  <div class="letter-content">
+
+    <!-- ENVELOPE INTRO -->
+    <div class="letter-intro" id="letterIntro">
+
+      <div class="letter-decoration">✧ ♡ ✧</div>
+
+      <p class="letter-small-text">A little something for you</p>
+
+      <button class="envelope-button"
+              onclick="openLetterPaper()"
+              aria-label="Open birthday letter">
+
+        <span class="envelope-back"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-heart">♡</span>
+
+      </button>
+
+      <h3>a letter for you </h3>
+
+      <p class="letter-hint">
+        tap the envelope to open your letter
+      </p>
+
+      <span class="letter-bottom-decor">made with amel ♡</span>
+
+    </div>
+
+    <!-- LETTER PAPER -->
+    <article class="letter-paper" id="letterPaper">
+
+      <div class="paper-top">
+        <span>♡ A SPECIAL LETTER ♡</span>
+
+        <button class="back-letter-button"
+                onclick="closeLetterPaper()">
+          ← Back
+        </button>
+      </div>
+
+      <div class="paper-content">
+
+        <div class="letter-heading">Dear Maya, ♡</div>
+
+        <p>hiii mayaaa!!</p>
+
+        <p><strong>happy birthday yaaa</strong></p>
+
+        <p>
+          yuyur kita berdua ngga jago bikin kata-kata kayak gini, 
+          tapi makasii banget uda mau temenan ama kita selama ini. 
+          dari obrolan random nggak jelas, ketawa gara-gara hal receh,
+          sampe cerita yang entah udah diulang berapa kali, 
+          ternyata hal-hal kecil kaya gitu yang paling inget di ingatan.
+        </p>
+
+        <p>
+          kaloo suatu saat hidup lagi berat banget, 
+          inget yaa kamu udah lewatin banyak hal sampe bisa ada di titik ini. 
+          jangan terlalu keras sama diri sendiri. kalo lagi cape nangis aja gapapa jangan dipendem,
+          kamu nggak harus selalu kelihatan kuat atau nurutin maunya semua orang. 
+          kalau butuh istirahat, ya istirahat aja.
+
+        <p>
+          di umur yang baru ini, semoga apa pun yang lagi kamu perjuangin pelan-pelan ketemu jalannya. 
+          kamu selalu dikelilingi orang-orang yang beneran tulus, dan makin banyak hal kecil yang bikin kamu seneng. 
+          kita juga masih berharap tetep sering dikasih waktu buat bikin cerita baru, 
+          foto-foto lagi, terus kapan-kapan ngeliat ke belakang sambil mikir, "ternyata kita udah sejauh ini ya."
+        </p>
+
+        <p>
+          makasii sudah menjadi teman yang selalu ada.
+          makasii untuk setiap cerita, tawa, dan waktu yang sudah terbagi selama ini. Mungkin aku
+          tidak selalu pandai mengungkapkan rasa terima
+          kasih, tetapi aku sungguh menghargai kehadiranmu.
+        </p>
+
+        <p class="letter-highlight">
+          please never forget that you deserve all the
+          good things this life has to offer.
+        </p>
+
+        <p>
+          sekali lagi selamat bertambah usia maya. semoga tahun ini
+          menjadi salah satu bab terbaik dalam perjalanan
+          hidupmu. jangan berhenti tumbuh, jangan kehilangan
+          dirimu sendiri, dan tetaplah menjadi seseorang
+          yang punya banyak alasan untuk bahagia.
+        </p>
+
+        <p>ditunggu cerita" berikutnya yaakk wkwkwkw.</p>
+
+        <div class="letter-signature">
+          <p>dengan banyak doa dan rasa sayang,</p>
+          <strong>cindi & amel ♡</strong>
+        </div>
+
+        <div class="letter-ps">
+          1 lagi, jangan cepet" nikah soalnya kita belum 
+          nemuin seblak yang enak selain seblak maemku 🤣
+        </div>
+
+        <div class="letter-end">✧ ♡ ✧</div>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+
+    <!-- =========================
+         BIRTHDAY SURPRISE MODAL
+    ========================== -->
+
+    <div class="modal" id="birthdayModal">
+
+      <div class="modal-content">
+
+        <button class="modal-close"
+                onclick="closeSurprise()">
+          ×
+        </button>
+
+        <div class="modal-heart">💗</div>
+
+        <h2>HAPPY BIRTHDAY BESSTTTTT!!</h2>
+
+        <p>
+          happy birthday mayaaa, doa terbaik buat kamyu yaaaa
+          semua hal baik selalu menyertai mayaa, semua impian maya tercapai satu persatu,
+          maya selalu bahagia, selalu sehat, panjang umur yaa
+        </p>
+
+        <div class="modal-decor">
+          🎂 🎀 ✨
+        </div>
+
+        <button class="pink-button"
+                onclick="closeSurprise()">
+          chindy & amel ♡
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    made with ♡ for someone special
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
