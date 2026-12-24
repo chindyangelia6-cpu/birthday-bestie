@@ -1,47 +1,41 @@
 
-/* =========================
+/* =====================================
    PAGE NAVIGATION
-========================= */
+===================================== */
 
 function openMenu() {
-  const menu = document.getElementById("menuScreen");
-
-  if (menu) {
-    menu.classList.add("active");
-  }
+  document.getElementById("menuScreen")?.classList.add("active");
 }
 
 function closeMenu() {
-  const menu = document.getElementById("menuScreen");
-
-  if (menu) {
-    menu.classList.remove("active");
-  }
+  document.getElementById("menuScreen")?.classList.remove("active");
 }
 
-/* =========================
+
+/* =====================================
    WINDOW CONTROLS
-========================= */
+===================================== */
 
 function openWindow(windowId) {
-  const target = document.getElementById(windowId);
-
-  if (target) {
-    target.classList.add("show");
-  }
+  document.getElementById(windowId)?.classList.add("show");
 }
 
 function closeWindow(windowId) {
   const target = document.getElementById(windowId);
 
-  if (target) {
-    target.classList.remove("show");
+  if (!target) return;
+
+  target.classList.remove("show");
+
+  if (windowId === "letterWindow") {
+    target.classList.remove("letter-opened");
   }
 }
 
-/* =========================
+
+/* =====================================
    BIRTHDAY SURPRISE
-========================= */
+===================================== */
 
 function birthdaySurprise() {
   const modal = document.getElementById("birthdayModal");
@@ -53,27 +47,22 @@ function birthdaySurprise() {
 }
 
 function closeSurprise() {
-  const modal = document.getElementById("birthdayModal");
-
-  if (modal) {
-    modal.classList.remove("show");
-  }
+  document.getElementById("birthdayModal")?.classList.remove("show");
 }
 
-/* =========================
+
+/* =====================================
    FLOATING HEARTS
-========================= */
+===================================== */
 
 function createHearts() {
-  const heartSymbols = ["♡", "♥", "💕", "💗", "✨"];
+  const symbols = ["♡", "♥", "💕", "💗", "✨"];
 
   for (let i = 0; i < 20; i++) {
     const heart = document.createElement("div");
 
     heart.textContent =
-      heartSymbols[
-        Math.floor(Math.random() * heartSymbols.length)
-      ];
+      symbols[Math.floor(Math.random() * symbols.length)];
 
     heart.style.position = "fixed";
     heart.style.left = Math.random() * 100 + "vw";
@@ -81,117 +70,175 @@ function createHearts() {
     heart.style.fontSize = Math.random() * 20 + 15 + "px";
     heart.style.color = "#e8a8c0";
     heart.style.pointerEvents = "none";
-    heart.style.zIndex = "200";
+    heart.style.zIndex = "9999";
     heart.style.transition =
       "transform 3s ease, opacity 3s ease";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       heart.style.transform =
         `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`;
-
       heart.style.opacity = "0";
-    }, 50);
+    });
 
-    setTimeout(() => {
-      heart.remove();
-    }, 3100);
+    setTimeout(() => heart.remove(), 3200);
   }
 }
 
-/* =========================
+
+/* =====================================
    MODAL CLICK OUTSIDE
-========================= */
+===================================== */
 
-const birthdayModal =
-  document.getElementById("birthdayModal");
+document.addEventListener("DOMContentLoaded", () => {
 
-if (birthdayModal) {
-  birthdayModal.addEventListener("click", function(event) {
+  const birthdayModal = document.getElementById("birthdayModal");
+
+  birthdayModal?.addEventListener("click", (event) => {
     if (event.target === birthdayModal) {
       closeSurprise();
     }
   });
-}
+
+});
 
 
 /* =====================================
    MUSIC PLAYER
 ===================================== */
 
-const bgMusic = document.getElementById("bgMusic");
-const playMusic = document.getElementById("playMusic");
-const musicProgress = document.getElementById("musicProgress");
-const currentTimeText = document.getElementById("currentTime");
-const durationText = document.getElementById("duration");
-const musicVolume = document.getElementById("musicVolume");
-const musicStatus = document.getElementById("musicStatus");
+document.addEventListener("DOMContentLoaded", () => {
 
-function formatMusicTime(seconds) {
-  if (!Number.isFinite(seconds)) return "0:00";
+  const bgMusic = document.getElementById("bgMusic");
+  const playButton = document.getElementById("playMusic");
+  const progress = document.getElementById("musicProgress");
+  const currentTime = document.getElementById("currentTime");
+  const duration = document.getElementById("duration");
+  const volume = document.getElementById("musicVolume");
+  const status = document.getElementById("musicStatus");
 
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = Math.floor(seconds % 60);
+  if (!bgMusic || !playButton) {
+    console.warn("Music player elements were not found.");
+    return;
+  }
 
-  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
-}
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
 
-// Play and pause
-playMusic.addEventListener("click", async () => {
-  if (bgMusic.paused) {
-    try {
-      await bgMusic.play();
-      playMusic.textContent = "Ⅱ";
-      musicStatus.textContent = "Now playing for you ♡";
-    } catch (error) {
-      musicStatus.textContent = "Song could not be played. Check the file ♡";
-      console.error("Music playback error:", error);
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+
+    return `${minutes}:${String(remaining).padStart(2, "0")}`;
+  }
+
+  // Set initial volume
+  bgMusic.volume = volume ? Number(volume.value) : 0.7;
+
+  // Play and pause
+  playButton.addEventListener("click", async () => {
+
+    if (bgMusic.paused) {
+
+      try {
+        await bgMusic.play();
+
+        playButton.textContent = "Ⅱ";
+
+        if (status) {
+          status.textContent = "Now playing for you ♡";
+        }
+
+      } catch (error) {
+
+        console.error("Audio playback failed:", error);
+
+        if (status) {
+          status.textContent =
+            "Unable to play music. Please check song.mp3 ♡";
+        }
+
+      }
+
+    } else {
+
+      bgMusic.pause();
+      playButton.textContent = "▶";
+
+      if (status) {
+        status.textContent = "Music paused ♡";
+      }
+
     }
-  } else {
-    bgMusic.pause();
-    playMusic.textContent = "▶";
-    musicStatus.textContent = "Music paused ♡";
-  }
-});
 
-// Load duration
-bgMusic.addEventListener("loadedmetadata", () => {
-  durationText.textContent = formatMusicTime(bgMusic.duration);
-});
+  });
 
-// Update progress
-bgMusic.addEventListener("timeupdate", () => {
-  if (!Number.isFinite(bgMusic.duration)) return;
+  // Audio metadata loaded
+  bgMusic.addEventListener("loadedmetadata", () => {
 
-  musicProgress.value =
-    (bgMusic.currentTime / bgMusic.duration) * 100;
+    if (duration) {
+      duration.textContent = formatTime(bgMusic.duration);
+    }
 
-  currentTimeText.textContent =
-    formatMusicTime(bgMusic.currentTime);
-});
+  });
 
-// Seek music
-musicProgress.addEventListener("input", () => {
-  if (Number.isFinite(bgMusic.duration)) {
-    bgMusic.currentTime =
-      (musicProgress.value / 100) * bgMusic.duration;
-  }
-});
+  // Update progress
+  bgMusic.addEventListener("timeupdate", () => {
 
-// Volume
-musicVolume.addEventListener("input", () => {
-  bgMusic.volume = Number(musicVolume.value);
-});
+    if (!Number.isFinite(bgMusic.duration)) return;
 
-bgMusic.volume = 0.7;
+    if (progress) {
+      progress.value =
+        (bgMusic.currentTime / bgMusic.duration) * 100;
+    }
 
-// When song ends
-bgMusic.addEventListener("ended", () => {
-  playMusic.textContent = "▶";
-  musicProgress.value = 0;
-  currentTimeText.textContent = "0:00";
-  musicStatus.textContent = "Hope you enjoyed the song ♡";
+    if (currentTime) {
+      currentTime.textContent = formatTime(bgMusic.currentTime);
+    }
+
+  });
+
+  // Seek audio
+  progress?.addEventListener("input", () => {
+
+    if (Number.isFinite(bgMusic.duration)) {
+      bgMusic.currentTime =
+        (Number(progress.value) / 100) * bgMusic.duration;
+    }
+
+  });
+
+  // Volume control
+  volume?.addEventListener("input", () => {
+    bgMusic.volume = Number(volume.value);
+  });
+
+  // Audio loading error
+  bgMusic.addEventListener("error", () => {
+
+    console.error("Audio file could not be loaded.");
+
+    if (status) {
+      status.textContent =
+        "Song not found. Please check the audio file ♡";
+    }
+
+  });
+
+  // Song ended
+  bgMusic.addEventListener("ended", () => {
+
+    playButton.textContent = "▶";
+
+    if (progress) progress.value = 0;
+    if (currentTime) currentTime.textContent = "0:00";
+
+    if (status) {
+      status.textContent = "Hope you enjoyed the song ♡";
+    }
+
+  });
+
 });
 
 
@@ -200,30 +247,9 @@ bgMusic.addEventListener("ended", () => {
 ===================================== */
 
 function openLetterPaper() {
-  const letterWindow = document.getElementById("letterWindow");
-
-  if (letterWindow) {
-    letterWindow.classList.add("letter-opened");
-  }
+  document.getElementById("letterWindow")?.classList.add("letter-opened");
 }
 
 function closeLetterPaper() {
-  const letterWindow = document.getElementById("letterWindow");
-
-  if (letterWindow) {
-    letterWindow.classList.remove("letter-opened");
-  }
-}
-
-
-function closeWindow(windowId) {
-  const target = document.getElementById(windowId);
-
-  if (target) {
-    target.classList.remove("show");
-
-    if (windowId === "letterWindow") {
-      target.classList.remove("letter-opened");
-    }
-  }
+  document.getElementById("letterWindow")?.classList.remove("letter-opened");
 }
